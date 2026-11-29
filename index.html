@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>baryopce</title>
+  <meta name="description" content="A dark, gothic photo gallery celebrating Scottish Fold cats.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="wallpaper" aria-hidden="true">
+    <video autoplay muted loop playsinline preload="auto">
+      <source src="assets/live-wallpaper.mp4" type="video/mp4">
+    </video>
+  </div>
+
+  <header class="topbar">
+    <div class="topbar-actions">
+      <button class="icon-button" id="searchToggle" type="button" aria-label="Search gallery" aria-expanded="false">
+        <img src="assets/search-icon.png" alt="" aria-hidden="true">
+      </button>
+      <button class="menu-button" id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false">
+        <img src="assets/menu-cat-icon.png" alt="" aria-hidden="true">
+        <span class="cat-meow" aria-hidden="true">meow!</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <h1 class="wave-text">Welcome to our gallery!</h1>
+      </div>
+    </section>
+
+    <section class="category-section" id="galleries" aria-labelledby="galleryChoicesTitle">
+      <div class="category-heading">
+        <h2 class="wave-text" id="galleryChoicesTitle">Choose a gallery</h2>
+      </div>
+      <div class="category-grid">
+        <article class="category-card category-barra">
+          <img src="assets/barra-icon.png" alt="" class="category-icon">
+          <div class="category-content">
+            <span class="category-name">Barra's gallery</span>
+            <div class="category-card-footer">
+              <div class="music-controls" role="group" aria-label="Barra's music controls">
+                <button class="music-button music-play" type="button" aria-label="Play Barra's music"><span aria-hidden="true">&#9654;</span></button>
+                <button class="music-button music-pause" type="button" aria-label="Pause Barra's music"><span aria-hidden="true">&#10074;&#10074;</span></button>
+              </div>
+              <a class="category-action" href="#barra-gallery">VIEW GALLERY <span aria-hidden="true">&rarr;</span></a>
+            </div>
+            <span class="music-status" aria-live="polite"></span>
+          </div>
+          <div class="vinyl-record" aria-hidden="true">
+            <img src="assets/barra-icon.png" alt="" class="category-cover" id="barraAlbumArt">
+          </div>
+        </article>
+        <article class="category-card category-upcoming category-ayop">
+          <img src="assets/ayop-icon.png" alt="" class="category-icon">
+          <div class="category-content">
+            <span class="category-name">Ayop's gallery</span>
+            <div class="category-card-footer">
+              <div class="music-controls" role="group" aria-label="Ayop's music controls">
+                <button class="music-button music-play" type="button" aria-label="Play Ayop's music"><span aria-hidden="true">&#9654;</span></button>
+                <button class="music-button music-pause" type="button" aria-label="Pause Ayop's music"><span aria-hidden="true">&#10074;&#10074;</span></button>
+              </div>
+              <a class="category-action" href="#ayop-gallery">VIEW GALLERY <span aria-hidden="true">&rarr;</span></a>
+            </div>
+            <span class="music-status" aria-live="polite"></span>
+          </div>
+          <div class="vinyl-record" aria-hidden="true">
+            <img src="assets/ayop-icon.png" alt="" class="category-cover" id="ayopAlbumArt">
+          </div>
+        </article>
+        <article class="category-card category-krace">
+          <img src="assets/krace-icon.png" alt="" class="category-icon">
+          <div class="category-content">
+            <span class="category-name">Santos's gallery</span>
+            <div class="category-card-footer">
+              <div class="music-controls" role="group" aria-label="Santos's music controls">
+                <button class="music-button music-play" type="button" aria-label="Play Santos's music"><span aria-hidden="true">&#9654;</span></button>
+                <button class="music-button music-pause" type="button" aria-label="Pause Santos's music"><span aria-hidden="true">&#10074;&#10074;</span></button>
+              </div>
+              <a class="category-action" href="#santos-gallery">VIEW GALLERY <span aria-hidden="true">&rarr;</span></a>
+            </div>
+            <span class="music-status" aria-live="polite"></span>
+          </div>
+          <div class="vinyl-record" aria-hidden="true">
+            <img src="assets/krace-icon.png" alt="" class="category-cover" id="santosAlbumArt">
+          </div>
+        </article>
+        <span class="gallery-pointer" id="galleryPointer" aria-hidden="true">
+          <svg viewBox="0 0 24 28" focusable="false">
+            <path d="M12 2v20M4 14l8 8 8-8"></path>
+          </svg>
+        </span>
+      </div>
+    </section>
+
+    <section class="gallery-section" id="barra-gallery">
+      <div class="gallery-toolbar">
+        <h2 class="gallery-title"><span>Barra's gallery</span><img class="barra-title-mascot" src="assets/barra-title-image.png" alt="" aria-hidden="true"></h2>
+        <div class="search-wrap" id="searchWrap">
+          <img src="assets/search-icon.png" alt="" aria-hidden="true">
+          <input id="searchInput" type="search" placeholder="Looking for smth?" aria-label="Search portraits">
+        </div>
+      </div>
+      <div class="gallery" id="galleryGrid" aria-live="polite"></div>
+    </section>
+
+    <section class="gallery-section" id="ayop-gallery">
+      <div class="gallery-toolbar">
+        <h2 class="gallery-title ayop-gallery-title">
+          <span>Ayop's gallery</span>
+          <span class="ayop-title-mascot-stage" aria-hidden="true">
+            <img class="ayop-title-mascot" id="ayopGalleryIcon" src="assets/ayop-title-image.png" alt="">
+            <img class="ayop-switch-overlay" id="ayopNintendoSwitch" src="assets/ayop-nintendo-switch.png" alt="">
+          </span>
+        </h2>
+        <div class="search-wrap" id="ayopSearchWrap">
+          <img src="assets/search-icon.png" alt="" aria-hidden="true">
+          <input id="ayopSearchInput" type="search" placeholder="Looking for smth?" aria-label="Search Ayop's photos">
+        </div>
+        <button class="icon-button" id="ayopSearchToggle" type="button" aria-label="Search Ayop's gallery" aria-expanded="false">
+          <img src="assets/search-icon.png" alt="" aria-hidden="true">
+        </button>
+      </div>
+      <div class="gallery" id="ayopGalleryGrid" aria-live="polite"></div>
+    </section>
+
+    <section class="gallery-section" id="santos-gallery">
+      <div class="gallery-toolbar">
+        <h2 class="gallery-title"><span class="santos-title-text">Santos's gallery</span><span class="santos-icon-slot" aria-hidden="true"></span></h2>
+        <div class="search-wrap" id="santosSearchWrap">
+          <img src="assets/search-icon.png" alt="" aria-hidden="true">
+          <input id="santosSearchInput" type="search" placeholder="Looking for smth?" aria-label="Search Santos's photos">
+        </div>
+        <button class="icon-button" id="santosSearchToggle" type="button" aria-label="Search Santos's gallery" aria-expanded="false">
+          <img src="assets/search-icon.png" alt="" aria-hidden="true">
+        </button>
+      </div>
+      <img class="santos-gallery-icon" id="santosGalleryIcon" src="assets/santos-title-image.jpeg" alt="" aria-hidden="true">
+      <img class="santos-lightning" id="santosLightning" src="assets/santos-red-lightning.png" alt="" aria-hidden="true">
+      <div class="gallery" id="santosGalleryGrid" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer" aria-hidden="true">
+    <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Close image viewer">
+      <img src="assets/close-button.png" alt="" aria-hidden="true">
+    </button>
+    <button class="lightbox-nav prev" id="prevImage" type="button" aria-label="Previous image">
+      <span aria-hidden="true">&lt;</span>
+    </button>
+    <figure>
+      <div class="lightbox-image-frame" id="lightboxImageFrame">
+        <img id="lightboxImage" src="" alt="">
+        <canvas id="drawingCanvas" class="drawing-canvas" aria-label="Draw on this photo"></canvas>
+      </div>
+      <div class="lightbox-zoom-controls" role="group" aria-label="Photo zoom">
+        <button type="button" class="lightbox-zoom-button" id="zoomOut" aria-label="Zoom out" aria-controls="lightboxImageFrame" disabled>&minus;</button>
+        <output class="lightbox-zoom-level" id="zoomLevel" aria-live="polite">100%</output>
+        <button type="button" class="lightbox-zoom-button" id="zoomIn" aria-label="Zoom in" aria-controls="lightboxImageFrame">+</button>
+        <button type="button" class="lightbox-zoom-button lightbox-pan-button" id="panToggle" aria-label="Look around photo by dragging" aria-pressed="false" title="Zoom in, select Look around, then drag the photo" disabled>Look around</button>
+      </div>
+      <figcaption class="lightbox-caption">
+        <h2 id="lightboxTitle"></h2>
+        <p id="lightboxDate" class="lightbox-date"></p>
+        <div class="drawing-toolkit" id="drawingToolkit" aria-label="Drawing tools">
+          <div class="drawing-mode-buttons" role="group" aria-label="Drawing mode">
+            <button type="button" class="drawing-tool active" id="penTool" aria-pressed="true">Pen</button>
+            <button type="button" class="drawing-tool" id="eraserTool" aria-pressed="false">Eraser</button>
+          </div>
+          <label class="drawing-control">
+            Color
+            <input id="drawingColor" type="color" value="#ffffff" aria-label="Pen color">
+          </label>
+          <label class="drawing-control drawing-size">
+            Size
+            <input id="drawingSize" type="range" min="2" max="40" value="8" aria-label="Brush size">
+            <output id="drawingSizeValue" for="drawingSize">8</output>
+          </label>
+          <button type="button" class="drawing-tool" id="undoDrawing">Undo</button>
+          <button type="button" class="drawing-tool" id="clearDrawing">Clear</button>
+        </div>
+      </figcaption>
+    </figure>
+    <button class="lightbox-nav next" id="nextImage" type="button" aria-label="Next image">
+      <span aria-hidden="true">&gt;</span>
+    </button>
+  </div>
+
+  <nav class="menu-panel" id="menuPanel" aria-hidden="true">
+    <a href="#galleries">All galleries</a>
+    <a href="#barra-gallery">Barra's gallery</a>
+    <a href="#ayop-gallery">Ayop's gallery</a>
+    <a href="#santos-gallery">Santos's gallery</a>
+  </nav>
+
+  <script src="script.js"></script>
+</body>
+</html>
